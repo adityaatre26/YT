@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Recommendation Adder",
+  "version": "1.0",
+  "description": "Temporarily resumes watch history to add a video to your recommendations.",
+  "permissions": ["scripting"],
+  "host_permissions": [
+    "*://*.youtube.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["inject.js"],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    }
+  ]
+}
